@@ -1,0 +1,17 @@
+[workspace]
+
+[package]
+name = "grpc-nonce"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+sol-parser-sdk = { git = "https://github.com/0xfnzero/sol-parser-sdk", rev = "9ae7293" }
+sol-trade-sdk = { git = "https://github.com/0xfnzero/sol-trade-sdk", rev = "6ec9b4c" }
+solana-sdk = "4.0.1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time"] }
+rustls = "0.23"
+
+[profile.dev]
+debug = 0

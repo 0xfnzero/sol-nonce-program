@@ -1,5 +1,18 @@
 # sol-nonce-program
 
+## Yellowstone and sol-trade-sdk
+
+The [Rust integration example](examples/grpc_nonce/src/main.rs) pins both SDK feature branches in a standalone Cargo project. Run from this repository root.
+
+```sh
+cargo run --locked --manifest-path examples/grpc_nonce/Cargo.toml
+cargo run --locked --manifest-path examples/grpc_nonce/Cargo.toml -- --live
+```
+
+Default mode feeds a synthetic full account snapshot to sol-parser-sdk, reserves one lane and signs two tipped memo transactions using sol-trade-sdk with an ephemeral key. No network submission occurs. For a real order use a fresh blockhash and swap instructions, keep one lease and manager for all variants, and reconcile before calling confirmed() or cancel_unlanded(). Keep the lease on timeouts. Dropping an unsettled lease keeps the lane busy.
+
+Live mode only watches lanes 0 and 1. Set GRPC_URL, optional GRPC_TOKEN, PROGRAM_ID and AUTHORITY (wallet public key). Initialize the PDAs separately. To reuse an existing stream add their addresses to the account filters, include AccountRawSnapshot and route snapshots through ingest(). Keep all 40 bytes. Processed updates are provisional. Stop trading on a stream gap, invalidate the pool, discard stale events and reconcile pending orders. Unchanged accounts may stay unavailable until a new write, trusted snapshot or replay. No RPC fallback is used.
+
 A Pinocchio transaction guard for Solana. Send several signed variants of **one order** with different tips. At most one can commit for a given program, authority, lane and counter on the canonical chain. The guard checks no trade details. Only sign variants you intend to execute.
 
 ## Build and verify

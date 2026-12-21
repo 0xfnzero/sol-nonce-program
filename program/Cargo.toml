@@ -1,0 +1,21 @@
+[package]
+name = "sol-nonce-program"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+test = false
+
+[profile.release]
+overflow-checks = true
+lto = "fat"
+codegen-units = 1
+
+[dependencies]
+pinocchio = { version = "0.12", features = ["cpi"] }
+pinocchio-system = "0.7.1"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }
